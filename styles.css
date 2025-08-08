@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.control-panel {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.power-btn {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.power-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+.power-btn i {
+    font-size: 20px;
+}
+
+.status-indicator {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: #95a5a6;
+    transition: all 0.3s ease;
+}
+
+.status-indicator.active {
+    background-color: #2ecc71;
+    box-shadow: 0 0 10px #2ecc71;
+}
+
+.appliance-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.appliance {
+    background-color: #ecf0f1;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.appliance:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.appliance h3 {
+    margin-bottom: 15px;
+    color: #34495e;
+}
+
+.switch-container {
+    margin-top: auto;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* House Animation Styles */
+.house-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.house {
+    position: relative;
+    width: 300px;
+    height: 250px;
+}
+
+.roof {
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #a55c3d;
+    position: absolute;
+    top: 0;
+}
+
+.house-body {
+    position: absolute;
+    top: 100px;
+    width: 100%;
+    height: 150px;
+    background-color: #e6b89c;
+    border: 5px solid #a55c3d;
+    border-top: none;
+}
+
+.door {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 80px;
+    background-color: #6d4c41;
+    border: 3px solid #4e342e;
+}
+
+.window {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: #bbdefb;
+    border: 3px solid #0d47a1;
+}
+
+.left-window {
+    top: 30px;
+    left: 40px;
+}
+
+.right-window {
+    top: 30px;
+    right: 40px;
+}
+
+/* Appliance Visuals */
+.appliance-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.light-bulb {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #f1c40f;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.light-bulb.on {
+    opacity: 1;
+    box-shadow: 0 0 20px 5px #f1c40f;
+}
+
+.ceiling-light {
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.table-lamp {
+    bottom: 40px;
+    right: 30px;
+}
+
+.fan {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+}
+
+.fan-blades {
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,0 L60,40 L50,50 L40,40 Z M100,50 L60,60 L50,50 L60,40 Z M50,100 L40,60 L50,50 L60,60 Z M0,50 L40,40 L50,50 L40,60 Z" fill="%23666"/></svg>');
+    background-size: contain;
+    transition: transform 0.5s linear;
+}
+
+.fan.on .fan-blades {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.ac-unit {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 20px;
+    background-color: #b0bec5;
+    border: 2px solid #546e7a;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.ac-unit.on {
+    opacity: 1;
+}
+
+.tv-unit {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 30px;
+    background-color: #333;
+    border-radius: 5px;
+}
+
+.tv-screen {
+    width: 90%;
+    height: 80%;
+    margin: 5% auto;
+    background-color: #1a237e;
+    transition: background-color 0.3s ease;
+}
+
+.tv-unit.on .tv-screen {
+    background-color: #00bcd4;
+    animation: tv-flicker 5s infinite;
+}
+
+@keyframes tv-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.fridge-unit {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 30px;
+    height: 60px;
+    background-color: #f5f5f5;
+    border: 3px solid #bdbdbd;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.fridge-unit.on {
+    opacity: 1;
+}
+
+.soundbar-unit {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 10px;
+    background-color: #212121;
+    border-radius: 5px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.soundbar-unit.on {
+    opacity: 1;
+    animation: sound-pulse 1s infinite alternate;
+}
+
+@keyframes sound-pulse {
+    from { box-shadow: 0 0 5px #2196F3; }
+    to { box-shadow: 0 0 15px #2196F3; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .appliance-controls {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .house {
+        width: 250px;
+        height: 200px;
+    }
+
+    .roof {
+        border-left: 125px solid transparent;
+        border-right: 125px solid transparent;
+        border-bottom: 80px solid #a55c3d;
+    }
+
+    .house-body {
+        top: 80px;
+        height: 120px;
+    }
+}
